@@ -245,7 +245,6 @@ nav {
 .about-image {
     position: relative;
     overflow: hidden;
-    box-shadow: var(--card-shadow);
 }
 
 .about-image img {

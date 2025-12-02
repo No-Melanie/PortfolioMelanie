@@ -9,13 +9,12 @@ const AboutSection = () => {
             <h2>About Me</h2>
           </div>
           <div className="about-content fade-in">
-            <div className="about-image">
-              <PhotoWithEffects
-                src="https://placehold.co/600x600"
-                alt="Melanie Rocha"
-               
-              />
-            </div>
+            <PhotoWithEffects
+              src="https://placehold.co/600x600"
+              alt="Melanie Rocha"
+              width={800}
+              height={800}
+            />
             <div className="about-text">
               <h3>Frontend Developer & UI/UX Designer</h3>
               <p>I&apos;ve recently started as a frontend developer, after two years in design, I wanted to focus on technology, with profound interest in the technology that brings ideas to life. That curiosity led me straight to frontend development and UX/UI, where I now bridge the gap between creative vision and technical execution.</p>

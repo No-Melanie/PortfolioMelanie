@@ -12,7 +12,7 @@ export default function SkillCard({ icon, title, description }: SkillCardProps) 
       className="skill-card fade-in"
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.3, ease: "easeOut" }}
+      transition={{ duration: 0.2, ease: "easeOut" }}
       viewport={{ once: true }}
       whileHover={{ scale: 1.1 }}
       whileTap={{ scale: 0.7 }}

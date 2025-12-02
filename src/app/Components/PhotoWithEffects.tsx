@@ -5,9 +5,11 @@ import Image from 'next/image';
 interface PhotoWithEffectsProps {
   src: string;
   alt: string;
+  width: number;
+  height: number;
 }
 
-const PhotoWithEffects = ({ src, alt }: PhotoWithEffectsProps) => {
+const PhotoWithEffects = ({ src, alt, width, height }: PhotoWithEffectsProps) => {
   const [isHovered, setIsHovered] = useState(false);
 
 
@@ -20,23 +22,30 @@ const PhotoWithEffects = ({ src, alt }: PhotoWithEffectsProps) => {
   }));
 
   return (
-      <motion.div
+    <motion.div
       className="relative inline-block"
+      style={{ padding: '30px' }} // Add padding to prevent glow from being clipped
       onHoverStart={() => setIsHovered(true)}
       onHoverEnd={() => setIsHovered(false)}
     >
-      <motion.div
-        className="relative overflow-hidden rounded-lg"
-        whileHover={{ scale: 1.1 }}
-        whileTap={{ scale: 0.95 }}
-      >
-        <Image
+      <div className="relative">
+        <motion.img
           src={src}
           alt={alt}
-          fill
+          width={width}
+          height={height}
           className="rounded-lg block"
+          whileHover={{ 
+            scale: 1.05,
+            filter: 'drop-shadow(0 0 20px rgba(0, 255, 255, 0.8)) drop-shadow(0 0 40px rgba(0, 255, 255, 0.5))'
+          }}
+          whileTap={{ scale: 0.95 }}
+          transition={{ duration: 0.3 }}
+          style={{
+            filter: 'drop-shadow(0 0 0px rgba(0, 255, 255, 0))'
+          }}
         />
-      </motion.div>
+      </div>
 
         {/* Bubbles that appear on hover */}
         {isHovered && bubbles.map((bubble) => (
@@ -64,6 +73,7 @@ const PhotoWithEffects = ({ src, alt }: PhotoWithEffectsProps) => {
             }}
           />
         ))}
+
     </motion.div>
   );
 };
